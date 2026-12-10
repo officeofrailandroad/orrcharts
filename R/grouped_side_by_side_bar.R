@@ -22,7 +22,9 @@ grouped_side_by_side_bar <- function(
     left_bar_labeller = label_orr_comma(),
     right_bar_labeller = label_orr_percent(),
     text_outside_bar_threshold = 0.2,
-    rightside_margin = NA
+    panel_proportional_widths = c(0.365, 0.365),
+    panel_axes_expansion = c(0.05, 0.05),
+    rightside_margin = 0
     ) {
   # Check input parameters
   assert_chart_params(
@@ -46,6 +48,14 @@ grouped_side_by_side_bar <- function(
   assertthat::assert_that(
     assertthat::is.number(rightside_margin) | is.na(rightside_margin),
     msg = "rightside_margin need to be numeric of length 1 or NA"
+  )
+  assertthat::assert_that(
+    length(panel_proportional_widths) == 2,
+    sum(panel_proportional_widths) <= 1,
+    all(panel_proportional_widths >= 0)
+  )
+  assertthat::assert_that(
+    length(panel_axes_expansion) == 2
   )
 
 
@@ -199,7 +209,8 @@ grouped_side_by_side_bar <- function(
     ) +
     ggplot2::scale_y_continuous(
       name = NULL,
-      breaks = NULL
+      breaks = NULL,
+      expand = ggplot2::expansion(mult = panel_axes_expansion)
     ) +
     ggplot2::scale_fill_manual(
       values = bar_colours
@@ -226,7 +237,9 @@ grouped_side_by_side_bar <- function(
         lineheight = .text_line_height,
         margin = ggplot2::margin(t = 0, l = 7, b = 5, r = 0)
       ),
-      margins = ggplot2::margin_part(r = rightside_margin)
+      # margins = ggplot2::margin_part(r = rightside_margin),
+      panel.widths = ggplot2::unit(chart_width * panel_proportional_widths, "in"),
+      plot.margin = ggplot2::margin(t = 0,r = rightside_margin, b = 5, l = 0)
     ) +
     ggplot2::guides(
       fill = "none",

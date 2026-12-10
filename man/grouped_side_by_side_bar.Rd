@@ -17,7 +17,9 @@ grouped_side_by_side_bar(
   left_bar_labeller = label_orr_comma(),
   right_bar_labeller = label_orr_percent(),
   text_outside_bar_threshold = 0.2,
-  rightside_margin = NA
+  panel_proportional_widths = c(0.365, 0.365),
+  panel_axes_expansion = c(0.05, 0.05),
+  rightside_margin = 0
 )
 }
 \arguments{
@@ -44,6 +46,14 @@ a labeller function, which turn data numeric values into character labels.
 See \link[scales]{label_percent}}
 
 \item{text_outside_bar_threshold}{Proportion of largest bar at which data labels are shown outside the bar. Default is 0.2.}
+
+\item{panel_proportional_widths}{Set the widths of the left and right plots
+in proportion to \code{chart_width}. Space needs to be left for the y-axis
+labels.}
+
+\item{panel_axes_expansion}{Multiplicative axis expansion values for the
+bars. Increase the first value to make more space for data labels. Increase
+the 2nd value to make more space between the charts.}
 
 \item{rightside_margin}{Expand the margin on the right-hand side of the plot if a data label is cut off.}
 }
